@@ -1,0 +1,14 @@
+services:
+  driver-service:
+    build: ./driver-service
+    ports:
+      - "8081:8081"
+
+  trip-service:
+    build: ./trip-service
+    ports:
+      - "8082:8082"
+    environment:
+      DRIVER_BASE_URL: http://driver-service:8081
+    depends_on:
+      - driver-service

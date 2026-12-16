@@ -2,6 +2,7 @@ package com.miniuber.trip.client;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 
@@ -9,8 +10,8 @@ import java.util.List;
 public class DriverClient {
     private final RestClient restClient;
 
-    public DriverClient() {
-        this.restClient= RestClient.create("http://localhost:8081");
+    public DriverClient(@Value("${driver.base-url}") String baseUrl) {
+    this.restClient = RestClient.create(baseUrl);
     }
     public List<DriverDto>obtenerDisponibles(){
         DriverDto[] respuesta = restClient.get()

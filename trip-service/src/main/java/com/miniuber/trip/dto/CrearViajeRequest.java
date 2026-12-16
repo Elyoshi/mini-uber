@@ -1,4 +1,4 @@
 package com.miniuber.trip.dto;
 
-public record CrearViajeRequest(Long pasajeroID, String origen, String destino) {
+public record CrearViajeRequest(Long pasajeroId, String origen, String destino) {
 }

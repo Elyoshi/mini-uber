@@ -36,7 +36,7 @@ public class TripController {
         driverClient.cambiarEstado(conductor.id(), "OCUPADO");
 
         Trip trip = new Trip();
-        trip.setPasajeroId(request.pasajeroID());
+        trip.setPasajeroId(request.pasajeroId());
         trip.setOrigen(request.origen());
         trip.setDestino(request.destino());
         trip.setConductorId(conductor.id());
